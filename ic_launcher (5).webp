@@ -1,0 +1,61 @@
+package com.example.listycity;
+
+import java.util.Objects;
+
+/**
+ * This is a class that defines a city
+ */
+public class City implements Comparable<City> {
+
+    private String city;
+    private String province;
+
+    /**
+     * This is the constructor for a city
+     * @param city
+     * This is the name of the city
+     * @param province
+     * This is the name of the province
+     */
+    public City(String city, String province){
+        this.city = city;
+        this.province = province;
+    }
+
+    /**
+     * This returns the city name
+     * @return
+     * Return the city name
+     */
+    public String getCityName(){
+        return this.city;
+    }
+
+    /**
+     * This returns the province name
+     * @return
+     * Return the province name
+     */
+    public String getProvinceName(){
+        return this.province;
+    }
+
+    @Override
+    public int compareTo(City city) {
+        return this.city.compareTo(city.getCityName());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        City city1 = (City) o;
+        return Objects.equals(city, city1.city) &&
+                Objects.equals(province, city1.province);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(city, province);
+    }
+}
